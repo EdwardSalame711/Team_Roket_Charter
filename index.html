@@ -1244,6 +1244,7 @@
           </div>
         </div>
         <a href="#project-status">Project Status</a>
+        <a href="#test-plan">Test Plan</a>
         <div class="nav-dropdown">
           <a class="nav-dropdown-link" href="#change-log">Change Log</a>
           <button class="nav-dropdown-toggle" type="button" aria-label="Open Change Log menu" aria-expanded="false" aria-controls="change-log-menu"></button>
@@ -1943,6 +1944,115 @@
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="section" id="test-plan" aria-labelledby="test-plan-title">
+      <div class="section-heading">
+        <span class="section-number" aria-hidden="true">11</span>
+        <div>
+          <h2 id="test-plan-title">Test Plan</h2>
+          <p class="section-kicker">Sprint 3 · What we will check, who checks it, and what counts as a pass</p>
+        </div>
+      </div>
+
+      <article class="card card--featured" style="margin-bottom: 24px;">
+        <h3>Why now</h3>
+        <p>Sprint 3 ends in the last demo before the final presentation. Whatever we show then should already have been tried by someone who did not build it. A test plan says what we will check, who checks it, and what counts as a pass.</p>
+      </article>
+
+      <div class="grid" style="margin-bottom: 28px;">
+        <article class="card">
+          <h3>Does it work?</h3>
+          <p>Follow the steps and the expected result happens. Fill in the form, save it, find it again.</p>
+        </article>
+        <article class="card">
+          <h3>Can they use it?</h3>
+          <p>Someone new gets through the task without being told how. Watch, do not help, and write down where they pause.</p>
+        </article>
+      </div>
+
+      <article class="card" style="margin-bottom: 28px;">
+        <h3 style="margin-bottom: 6px;">What are you testing?</h3>
+        <p style="margin: 0 0 18px; color: var(--steel-700);">The solution, and which version or date.</p>
+        <p style="margin: 0; font-weight: 600;">The release V1.1 of the ELAC Connect: Data Pipeline — being tested at ELAC in a real production environment.</p>
+      </article>
+
+      <article class="card" style="margin-bottom: 28px;">
+        <h3 style="margin-bottom: 6px;">Who tests it?</h3>
+        <p style="margin: 0 0 18px; color: var(--steel-700);">Names or roles. At least one person outside the team.</p>
+        <p style="margin: 0;">Nelly Asatryan (IA) and the Directors (Maria Acosta, Gabriel Castro, and Amanda Ryan Romo). The team is also testing this.</p>
+      </article>
+
+      <div style="margin-bottom: 12px;">
+        <h3 style="margin: 0 0 6px; font-size: 1.1rem;">Test Cases</h3>
+        <p style="margin: 0; color: var(--steel-500); font-size: 0.9rem;">One row per test. Write the screen, scenario, and expected result before anyone tests, then fill in Pass / Fail and Notes as you go.</p>
+      </div>
+
+      <div style="overflow-x: auto; margin-bottom: 28px;">
+        <table style="width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--steel-200); border-radius: var(--radius-md); overflow: hidden; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: var(--steel-100); text-align: left;">
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200); width: 40px;">#</th>
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200);">Screen</th>
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200);">Test Scenario</th>
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200);">Expected Result</th>
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200); width: 90px;">Pass / Fail</th>
+              <th style="padding: 12px 14px; border-bottom: 1px solid var(--steel-200);">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">1</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Dashboard</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Green “ready for processing” even when app freezes</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">“Ready” means ready… app isn’t ready if it’s frozen</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;"><span style="display: inline-block; padding: 3px 10px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">Pass</span></td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Nova added this feature… it annoys me greatly</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">2</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Dashboard</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">The buttons on the screen must navigate to proper screen</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">That the buttons take me to the correct screen</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;"><span style="display: inline-block; padding: 3px 10px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">Pass</span></td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">she works</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">3</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">App Launch</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">What happens when we click on the app to launch it</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">I expect to open with no problem</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;"><span style="display: inline-block; padding: 3px 10px; background: #fee2e2; color: #991b1b; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">Fail</span></td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">I blamed Demon’s age at first but I saw the app</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">4</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Export Final Clean</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Choosing file location — if file already downloaded it won’t overwrite</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Overwrite existing report in select output folder</td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;"><span style="display: inline-block; padding: 3px 10px; background: #fee2e2; color: #991b1b; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">Fail</span></td>
+              <td style="padding: 12px 14px; border-bottom: 1px solid var(--steel-100); vertical-align: top;">Need to work with Vanessa on VS Code to debug</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="card" style="margin-bottom: 28px; border-left: 4px solid #dc2626;">
+        <h3 style="margin-bottom: 8px;">What failed, and what you changed</h3>
+        <p style="margin: 0 0 8px; color: var(--steel-500); font-size: 0.9rem;">Each one also goes on your change log.</p>
+        <p style="margin: 0; font-weight: 600;">FAILED TO OVERWRITE: File overwrite if already exported a cleaned file in selected output folder.</p>
+      </article>
+
+      <article class="card">
+        <h3 style="margin-bottom: 8px;">Reusable Template</h3>
+        <p style="margin: 0 0 14px;">Build this sheet once in Google Sheets or Excel with these five columns, and keep a blank copy as your template. Every round of testing starts from a fresh copy. Link the template from your team site.</p>
+        <p style="margin: 0 0 10px;">
+          <a class="button" href="https://docs.google.com/spreadsheets/d/1-Nq3caYbRZa9a58RXGrvC97S46EHqtabHwgq7k4ec1Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open Test Plan Spreadsheet ↗</a>
+        </p>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--steel-500);">
+          <a href="https://docs.google.com/spreadsheets/d/1-Nq3caYbRZa9a58RXGrvC97S46EHqtabHwgq7k4ec1Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">https://docs.google.com/spreadsheets/d/1-Nq3caYbRZa9a58RXGrvC97S46EHqtabHwgq7k4ec1Y/edit?usp=sharing</a>
+        </p>
+      </article>
     </section>
 
   </main>
