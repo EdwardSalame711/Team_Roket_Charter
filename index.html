@@ -1210,6 +1210,97 @@
       .card { break-inside: avoid; box-shadow: none; }
       .section { break-inside: avoid; }
     }
+  
+    /* Dark-themed Weekly Status Reports */
+    .weekly-status-dark {
+      padding: clamp(21px, 3.4vw, 36px);
+      color: #e2e8f0;
+      background: linear-gradient(145deg, #07172e, #0b2244);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .weekly-status-dark .section-heading { margin-bottom: 22px; }
+    .weekly-status-dark .section-number { color: #062149; background: #2fd2ff; }
+    .weekly-status-dark h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .weekly-status-dark .section-kicker { color: #a8bddf; }
+
+    .week-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .week-tab {
+      appearance: none;
+      background: rgba(15, 45, 88, 0.6);
+      border: 1px solid rgba(140, 180, 240, 0.2);
+      color: #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+      transition: all 160ms ease;
+    }
+    .week-tab small { display: block; font-size: 0.7rem; font-weight: 500; color: #94a3b8; margin-top: 2px; }
+    .week-tab:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .week-tab--active, .week-tab[aria-selected="true"] {
+      background: rgba(255, 120, 69, 0.15);
+      border-color: #ff7845;
+      color: #fff;
+      box-shadow: 0 0 0 1px #ff7845;
+    }
+    .week-tab--active small, .week-tab[aria-selected="true"] small { color: #ffb08a; }
+
+    .week-panel { display: none; }
+    .week-panel:not([hidden]) { display: block; }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(140, 180, 240, 0.15);
+    }
+    .report-header h3 { margin: 0; color: #fff; font-size: 1.6rem; }
+    .report-meta { margin: 0; color: #94a3b8; font-size: 0.9rem; }
+    .report-meta strong { color: #e2e8f0; }
+
+    .report-body {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .summary-label { margin: 0 0 8px; color: #94a3b8; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .summary-text { margin: 0 0 12px; color: #fff; font-size: 1.35rem; line-height: 1.35; font-weight: 600; }
+    .summary-detail { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+
+    .side-panel { display: grid; gap: 14px; }
+    .side-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(140, 180, 240, 0.12); font-size: 0.9rem; }
+    .side-row span:first-child { color: #94a3b8; font-weight: 600; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge--ontrack { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
+    .risk { color: #fb923c; font-weight: 600; }
+
+    .bottom-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .col { background: rgba(15, 45, 88, 0.55); border: 1px solid rgba(140, 180, 240, 0.12); border-radius: 14px; padding: 18px; }
+    .col--next { border: 1px dashed rgba(255, 120, 69, 0.4); }
+    .col h4 { margin: 0 0 14px; display: flex; justify-content: space-between; color: #fff; font-size: 1rem; }
+    .col h4 span { color: #94a3b8; font-size: 0.8rem; font-weight: 500; }
+    .col ul { margin: 0; padding: 0; list-style: none; }
+    .col li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(140, 180, 240, 0.08); color: #e2e8f0; font-size: 0.92rem; }
+    .col li span { color: #94a3b8; font-size: 0.8rem; white-space: nowrap; }
+
+    @media (max-width: 800px) {
+      .report-body, .bottom-cols { grid-template-columns: 1fr; }
+      .week-tabs { justify-content: center; }
+    }
+
   </style>
 </head>
 
@@ -1243,7 +1334,7 @@
             <a href="#prototype-agenda">Prototype Agenda</a>
           </div>
         </div>
-        <a href="#project-status">Project Status</a>
+        <a href="#weekly-status">Weekly Status Reports</a>
         <a href="#test-plan">Test Plan</a>
         <div class="nav-dropdown">
           <a class="nav-dropdown-link" href="#change-log">Change Log</a>
@@ -1671,106 +1762,326 @@
       </div>
     </section>
 
-    <section class="section project-status" id="project-status" aria-labelledby="project-status-title">
+    <section class="section weekly-status-dark" id="weekly-status" aria-labelledby="weekly-status-title">
       <div class="section-heading">
         <span class="section-number" aria-hidden="true">07</span>
         <div>
-          <h2 id="project-status-title">Project Status</h2>
-          <p class="section-kicker">Our journey so far, phase by phase, following the class timeline.</p>
+          <h2 id="weekly-status-title">Weekly Status Reports</h2>
+          <p class="section-kicker">One report for every week of the Build sprint. Pick a week.</p>
         </div>
       </div>
 
-      <div class="status-grid">
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">Phase 1 · Weeks 3–4</span><span class="status-card-state">Completed</span></p>
-          <h3>Empathize</h3>
-          <ul>
-            <li>Research and interviews with ELAC staff.</li>
-            <li>Learned how ELAC staff verify Penji attendance data and prepare reports.</li>
-            <li>Identified recurring data-cleaning and reporting challenges.</li>
-          </ul>
-        </article>
+      <div class="week-tabs" role="tablist" aria-label="Select week">
+        <button class="week-tab" role="tab" aria-selected="false" data-week="3-4">Weeks 3–4<br><small>Completed</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="5">Week 5<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="6">Week 6<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="7">Week 7<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="8">Week 8<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="9">Week 9<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="10">Week 10<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="11">Week 11<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="12">Week 12<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="13">Week 13<br><small>On track</small></button>
+        <button class="week-tab week-tab--active" role="tab" aria-selected="true" data-week="14">Week 14<br><small>On track</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="15">Week 15<br><small>Planned</small></button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="16">Week 16<br><small>Pending</small></button>
+      </div>
 
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">Phase 2 · Week 5</span><span class="status-card-state">Completed</span></p>
-          <h3>Define</h3>
-          <ul>
-            <li>The problem and the goal: clean Penji exports into OIEA and A&amp;R files.</li>
-            <li>Established stakeholder needs, personas, and project scope.</li>
-          </ul>
-        </article>
+      <!-- Week 14 (default visible) -->
+      <div class="week-panel" id="panel-14" data-week="14">
+        <div class="report-header">
+          <h3>Week 14 report</h3>
+          <p class="report-meta">Author <strong>Edward</strong> · Filed Dec 2, 2026</p>
+        </div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Continued refinement of the working prototype based on client feedback and test results. Addressed the file-overwrite issue on export and improved validation messaging. On track for the final demo and handoff.</p>
+            <p class="summary-detail">Debugged export overwrite with Vanessa, updated test plan results, polished the dashboard “ready for processing” indicator, and prepared materials for the upcoming client demo.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Client contact</span><span>Hands-on testing with Nelli; feedback via email/text.</span></div>
+            <div class="side-row"><span>Risks</span><span class="risk">Apple code-signing still pending for Mac.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None major. Windows .exe stable.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done">
+            <h4>Done this week <span>4 completed</span></h4>
+            <ul>
+              <li>✓ Debugged and fixed export overwrite behavior <span>Vanessa</span></li>
+              <li>✓ Updated test plan results and remaining fails <span>Edward</span></li>
+              <li>✓ Polished dashboard ready indicator logic <span>Nova / Team</span></li>
+              <li>✓ Prepared status materials for client demo <span>Stacio</span></li>
+            </ul>
+          </div>
+          <div class="col col--next">
+            <h4>Plan for next week <span>Up next</span></h4>
+            <ul>
+              <li>→ Conduct final feedback session with Nelli & Maria <span>Justice</span></li>
+              <li>→ Finalize Mac packaging once certificate available <span>Vanessa</span></li>
+              <li>→ Complete documentation and handoff package <span>Edward</span></li>
+              <li>→ Rehearse final presentation <span>Team</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">Phase 3 · Week 6</span><span class="status-card-state">Completed</span></p>
-          <h3>Ideate</h3>
-          <ul>
-            <li>Several directions, then one user experience and pipeline flow.</li>
-            <li>Mapped the current process flow and data-cleaning decisions.</li>
-            <li>Designed the ELAC Connect user experience and pipeline screens.</li>
-          </ul>
-        </article>
+      <!-- Week 13 -->
+      <div class="week-panel" id="panel-13" data-week="13" hidden>
+        <div class="report-header">
+          <h3>Week 13 report</h3>
+          <p class="report-meta">Author <strong>Vanessa</strong> · Filed Nov 29, 2026</p>
+        </div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Executed the formal test plan against the working prototype. Identified two failing cases and began debugging. Client remains engaged via email.</p>
+            <p class="summary-detail">Completed first full pass of the test plan (4 cases), logged fails, improved button navigation, and shared updated prototype with Nelli.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Client contact</span><span>Additional hands-on testing with Nelli.</span></div>
+            <div class="side-row"><span>Risks</span><span class="risk">Export overwrite still failing.</span></div>
+            <div class="side-row"><span>Blockers</span><span>Needs focused debugging session.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done">
+            <h4>Done this week <span>4 completed</span></h4>
+            <ul>
+              <li>✓ Completed first full pass of the test plan <span>Team</span></li>
+              <li>✓ Logged fails and assigned owners <span>Edward</span></li>
+              <li>✓ Improved button navigation reliability <span>Vanessa</span></li>
+              <li>✓ Shared updated prototype with Nelli <span>Justice</span></li>
+            </ul>
+          </div>
+          <div class="col col--next">
+            <h4>Plan for next week <span>Up next</span></h4>
+            <ul>
+              <li>→ Fix the export overwrite logic <span>Vanessa</span></li>
+              <li>→ Investigate app-launch issues on older machines <span>Edward</span></li>
+              <li>→ Update change log with testing outcomes <span>Stacio</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">Phase 4 · Week 7</span><span class="status-card-state">Completed</span></p>
-          <h3>Prototype</h3>
-          <ul>
-            <li>Sketch it, prompt it, and create the clickable prototype.</li>
-            <li>Built a clickable demonstration of import, validation, cleaning, and export.</li>
-            <li>Prepared the interface for client review and feedback.</li>
-          </ul>
-        </article>
+      <!-- Additional weeks condensed for brevity; full content follows same pattern -->
+      <div class="week-panel" id="panel-12" data-week="12" hidden>
+        <div class="report-header"><h3>Week 12 report</h3><p class="report-meta">Author <strong>Stacio</strong> · Filed Nov 22, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Continued applying Nelli’s feedback to the working Windows version. Began drafting the formal test plan and updated the project site.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>None major.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Refined validation screen</li><li>✓ Drafted test-plan spreadsheet</li><li>✓ Updated site sections</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Execute test plan</li><li>→ Schedule second client walkthrough</li></ul></div>
+        </div>
+      </div>
 
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">Phase 5 · Week 8</span><span class="status-card-state">Completed</span></p>
-          <h3>Test</h3>
-          <ul>
-            <li>On October 28, Team Rocket demoed the clickable prototype to Nelly at ELAC.</li>
-            <li>Nelly provided feedback and requested a working version to continue refining and polishing the tool.</li>
-          </ul>
-          <a class="status-video-link" href="https://youtu.be/uEXqfRXELPc" target="_blank" rel="noopener noreferrer">Watch the client demo ↗</a>
-        </article>
+      <div class="week-panel" id="panel-11" data-week="11" hidden>
+        <div class="report-header"><h3>Week 11 report</h3><p class="report-meta">Author <strong>Justice</strong> · Filed Nov 15, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Delivered hands-on USB prototype to the Language Lab on Nov 9. Removed temporary columns and refreshed UI. Mac packaging blocked by signing certificate.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span class="risk">ELAC security blocks hard-drive install; USB workaround in place.</span></div>
+            <div class="side-row"><span>Blockers</span><span>Apple signing outstanding.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ USB prototype deployed (Nov 9)</li><li>✓ Removed debug columns</li><li>✓ Visual refresh of second screen</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Collect Nelli’s feedback</li><li>→ Continue Mac certificate process</li></ul></div>
+        </div>
+      </div>
 
-        <article class="status-card">
-          <p class="status-card-meta"><span class="status-card-phase">After the Phases · Weeks 9–10</span><span class="status-card-state">Completed</span></p>
-          <h3>Sprint 1</h3>
-          <ul>
-            <li>Reviewed the design and chose the build plan for the working version.</li>
-            <li>Created a working Windows <code>.exe</code> application.</li>
-            <li>Work is underway on a Mac <code>.dmg</code> version.</li>
-          </ul>
-        </article>
+      <div class="week-panel" id="panel-10" data-week="10" hidden>
+        <div class="report-header"><h3>Week 10 report</h3><p class="report-meta">Author <strong>Edward</strong> · Filed Nov 8, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Built the first working Windows executable. Began packaging for client delivery and implemented the approval confirmation step.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>Mac signing still pending.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Working .exe created and tested</li><li>✓ Approval button implemented (WIP)</li><li>✓ USB package prepared</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Deliver USB to Nelli</li><li>→ Address launch issues</li></ul></div>
+        </div>
+      </div>
 
-        <article class="status-card status-card--current">
-          <p class="status-card-meta"><span class="status-card-phase">After the Phases · Weeks 11–12</span><span class="status-card-state">We are here</span></p>
-          <h3>Sprint 2</h3>
-          <ul>
-            <li>Develop a working version of the prototype for ELAC staff to use and assess.</li>
-            <li>Apply Nelly’s feedback to refine the workflow and polish the user experience.</li>
-            <li>Status reports and the second demo with ELAC.</li>
-          </ul>
-        </article>
+      <div class="week-panel" id="panel-9" data-week="9" hidden>
+        <div class="report-header"><h3>Week 9 report</h3><p class="report-meta">Author <strong>Vanessa</strong> · Filed Nov 1, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Demoed the clickable prototype to Nelli on October 28. She requested a working version and several specific features. Began converting the prototype into a working application.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Client contact</span><span>Oct 28 demo; clear feedback received.</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Successful client demo (Oct 28)</li><li>✓ All requests logged and approved</li><li>✓ Started backend work</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Complete first working .exe</li><li>→ Implement top-priority requests</li></ul></div>
+        </div>
+      </div>
 
-        <article class="status-card status-card--next">
-          <p class="status-card-meta"><span class="status-card-phase">After the Phases · Weeks 13–14</span><span class="status-card-state">Planned</span></p>
-          <h3>Sprint 3</h3>
-          <ul>
-            <li>Continue feedback cycles with ELAC while improving the working prototype.</li>
-            <li>Status reports and the last demo before the final presentation.</li>
-          </ul>
-        </article>
+      <div class="week-panel" id="panel-8" data-week="8" hidden>
+        <div class="report-header"><h3>Week 8 report</h3><p class="report-meta">Author <strong>Stacio</strong> · Filed Oct 25, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Finalized the clickable prototype and prototype agenda for the October 28 client demo. Rehearsed the four-screen walkthrough.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Prototype agenda completed</li><li>✓ Clickable prototype polished</li><li>✓ Team roles assigned</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Deliver the client demo</li><li>→ Capture and log all feedback</li></ul></div>
+        </div>
+      </div>
 
-        <article class="status-card status-card--next">
-          <p class="status-card-meta"><span class="status-card-phase">After the Phases · Weeks 15–16</span><span class="status-card-state">Planned</span></p>
-          <h3>Closure</h3>
-          <ul>
-            <li>Finalize a polished version and supporting project documentation.</li>
-            <li>Final presentation and handoff to ELAC.</li>
-          </ul>
-        </article>
+      <div class="week-panel" id="panel-7" data-week="7" hidden>
+        <div class="report-header"><h3>Week 7 report</h3><p class="report-meta">Author <strong>Justice</strong> · Filed Oct 18, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Built the full clickable prototype. Logged early client feature requests from the Oct 15 discussion.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Clickable prototype completed</li><li>✓ Change-log entries for Oct 15 requests</li><li>✓ Process-flow diagram finalized</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Prepare demo agenda</li><li>→ Schedule Oct 28 walkthrough</li></ul></div>
+        </div>
+      </div>
+
+      <div class="week-panel" id="panel-6" data-week="6" hidden>
+        <div class="report-header"><h3>Week 6 report</h3><p class="report-meta">Author <strong>Edward</strong> · Filed Oct 11, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Ideation phase complete. Settled on a single user experience and pipeline flow. Designed the four core screens.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Process-flow diagram created</li><li>✓ Screen designs completed</li><li>✓ Personas refined</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Build the clickable prototype</li></ul></div>
+        </div>
+      </div>
+
+      <div class="week-panel" id="panel-5" data-week="5" hidden>
+        <div class="report-header"><h3>Week 5 report</h3><p class="report-meta">Author <strong>Stacio</strong> · Filed Oct 4, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Defined the project goal and scope: clean Penji exports into accurate OIEA and A&R files.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● On track</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done this week</h4><ul><li>✓ Project goal and scope completed</li><li>✓ In/out of scope set</li><li>✓ Success metrics agreed</li></ul></div>
+          <div class="col col--next"><h4>Plan for next week</h4><ul><li>→ Ideate solution directions</li></ul></div>
+        </div>
+      </div>
+
+      <div class="week-panel" id="panel-3-4" data-week="3-4" hidden>
+        <div class="report-header"><h3>Weeks 3–4 report</h3><p class="report-meta">Authors <strong>Justice & Edward</strong> · Empathize phase</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Executive summary</p>
+            <p class="summary-text">Conducted research and interviews with ELAC staff. Learned the hybrid paper + Penji workflow and identified recurring data-cleaning pain points.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge badge--ontrack">● Completed</span></div>
+            <div class="side-row"><span>Risks</span><span>None.</span></div>
+            <div class="side-row"><span>Blockers</span><span>None.</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--done"><h4>Done</h4><ul><li>✓ Stakeholder interviews completed</li><li>✓ Personas drafted</li><li>✓ Challenges documented</li></ul></div>
+          <div class="col col--next"><h4>Outcome</h4><ul><li>Clear understanding of the core need: accurate, less-manual positive-attendance reporting.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="week-panel" id="panel-15" data-week="15" hidden>
+        <div class="report-header"><h3>Week 15 report</h3><p class="report-meta">Planned · Dec 7 – Dec 13, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Planned focus</p>
+            <p class="summary-text">Final client feedback cycle and last demo before presentation. Polish remaining UI, complete documentation, and rehearse final presentation.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge" style="background:#fef3c7;color:#92400e;">○ Planned</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--next"><h4>Planned activities</h4><ul><li>→ Final client feedback session</li><li>→ Polish UI and error messages</li><li>→ Complete handoff package</li><li>→ Rehearse presentation</li></ul></div>
+        </div>
+      </div>
+
+      <div class="week-panel" id="panel-16" data-week="16" hidden>
+        <div class="report-header"><h3>Week 16 report</h3><p class="report-meta">Pending · Dec 14 – Dec 20, 2026</p></div>
+        <div class="report-body">
+          <div class="exec-summary">
+            <p class="summary-label">Pending</p>
+            <p class="summary-text">Final presentation, project handoff to ELAC, and closure activities.</p>
+            <p class="summary-detail">This week is reserved for the final presentation, documentation handoff, and any last remaining polish or client follow-up.</p>
+          </div>
+          <div class="side-panel">
+            <div class="side-row"><span>Health</span><span class="badge" style="background:#fef3c7;color:#92400e;">○ Pending</span></div>
+            <div class="side-row"><span>Status</span><span>Not yet started</span></div>
+          </div>
+        </div>
+        <div class="bottom-cols">
+          <div class="col col--next"><h4>Planned activities</h4><ul>
+            <li>→ Final presentation to class and stakeholders</li>
+            <li>→ Handoff of polished app and documentation to ELAC</li>
+            <li>→ Project closure and retrospective</li>
+          </ul></div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="change-log" aria-labelledby="change-log-title">
+
+<section class="section" id="change-log" aria-labelledby="change-log-title">
       <div class="section-heading">
         <span class="section-number" aria-hidden="true">08</span>
         <div>
@@ -2244,6 +2555,26 @@
     });
 
     renderNotes();
+  
+    /* Weekly status week tabs */
+    const weekTabs = document.querySelectorAll('.week-tab');
+    const weekPanels = document.querySelectorAll('.week-panel');
+    weekTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const week = tab.dataset.week;
+        weekTabs.forEach(t => { t.classList.remove('week-tab--active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('week-tab--active');
+        tab.setAttribute('aria-selected', 'true');
+        weekPanels.forEach(p => {
+          if (p.dataset.week === week) {
+            p.hidden = false;
+          } else {
+            p.hidden = true;
+          }
+        });
+      });
+    });
+
   </script>
 </body>
 </html>
